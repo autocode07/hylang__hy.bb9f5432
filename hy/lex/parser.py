@@ -62,15 +62,15 @@ def hy_symbol_unmangle(p):
     if p.endswith("_bang") and p != "_bang":
         p = p[:-len("_bang")] + "!"
 
-    if p.startswith("is_") and p != "is_":
+    if p != "is_" and p.startswith("is_"):
         p = p[len("is_"):] + "?"
 
-    if "_" in p and p != "_":
+    if p != "_" and "_" in p:
         p = p.replace("_", "-")
 
-    if (all([c.isalpha() and c.isupper() or c == '_' for c in p]) and
+    if (all([c == '_' or c.isalpha() and c.isupper() for c in p]) and
             any([c.isalpha() for c in p])):
-        p = '*' + p.lower() + '*'
+        p = p.lower() + '*' + '*'
 
     return p
 
